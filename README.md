@@ -1,4 +1,4 @@
-# OpenClaw Gemma4 Warbook
+# OpenClaw Gemma4 Armory
 
 一份面向实战的中文部署指南，目标是把本地 OpenClaw 稳定接到 Google 原生 Gemma 4，并且保留现有模型作为备用模型池。
 
