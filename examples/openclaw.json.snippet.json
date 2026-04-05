@@ -1,0 +1,54 @@
+{
+  "models": {
+    "providers": {
+      "google-ai": {
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "api": "google-generative-ai",
+        "authHeader": true,
+        "apiKey": {
+          "source": "env",
+          "provider": "default",
+          "id": "OPENCLAW_GOOGLE_AI_API_KEY"
+        },
+        "models": [
+          {
+            "id": "gemma-4-31b-it",
+            "name": "Gemma 4 31B IT",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 32768
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "google-ai/gemma-4-31b-it",
+        "fallbacks": [
+          "nvidia/moonshotai/kimi-k2-instruct",
+          "nvidia/deepseek-ai/deepseek-v3.2",
+          "nvidia/minimaxai/minimax-m2.1",
+          "nvidia/z-ai/glm4.7",
+          "openrouter/arcee-ai/trinity-mini:free"
+        ]
+      },
+      "models": {
+        "google-ai/gemma-4-31b-it": {
+          "alias": "gemma4"
+        }
+      }
+    }
+  }
+}
